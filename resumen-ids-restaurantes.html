@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resumen IDs — Restaurantes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 30px 20px;
+    }
+
+    h1.page-title {
+      text-align: center;
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    p.page-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .cards-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Tarjeta individual ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+      overflow: hidden;
+      width: 340px;
+      min-width: 280px;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    .card-header p {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    /* Colores por restaurante */
+    .nikos    .card-header { background: #2563a8; }
+    .habibi   .card-header { background: #2563a8; }
+    .pasteleria .card-header { background: #7b3f1e; }
+
+    /* ── KPIs ── */
+    .kpi-row {
+      display: flex;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .kpi-box {
+      flex: 1;
+      text-align: center;
+      padding: 14px 8px 12px;
+    }
+
+    .kpi-box:not(:last-child) {
+      border-right: 1px solid #e8e8e8;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: #888;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .kpi-total  .kpi-value { color: #2d3748; }
+    .kpi-con    .kpi-value { color: #22863a; }
+    .kpi-sin    .kpi-value { color: #c0392b; }
+
+    .kpi-total  { background: #f7f9fc; }
+    .kpi-con    { background: #f0faf4; }
+    .kpi-sin    { background: #fff5f5; }
+
+    /* ── Tabla detalle ── */
+    .card-body { padding: 0 0 4px; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 12px 20px 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead tr {
+      background: #2563a8;
+      color: #fff;
+    }
+
+    .pasteleria thead tr { background: #7b3f1e; }
+
+    thead th {
+      padding: 8px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+
+    thead th:not(:first-child) { text-align: center; }
+
+    tbody tr:nth-child(even) { background: #f8f9fb; }
+    tbody tr:hover           { background: #eef3fb; transition: background 0.15s; }
+
+    tbody td {
+      padding: 7px 14px;
+      color: #444;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tbody td:not(:first-child) { text-align: center; }
+
+    .td-sin { color: #c0392b; font-weight: 600; }
+    .td-con { color: #22863a; font-weight: 500; }
+
+    tfoot tr {
+      background: #e9edf4;
+      font-weight: 700;
+    }
+
+    .pasteleria tfoot tr { background: #f3ede9; }
+
+    tfoot td {
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    tfoot td:not(:first-child) { text-align: center; }
+
+    /* ── Footer de página ── */
+    .page-footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">RESUMEN DE IDs — RESTAURANTES</h1>
+  <p class="page-subtitle">México vs Datos Maestros RD &nbsp;|&nbsp; Fecha: 25/03/2026</p>
+
+  <div class="cards-wrapper">
+
+    <!-- ══════════════ NIKOS ══════════════ -->
+    <div class="card nikos">
+      <div class="card-header">
+        <h2>NIKOS</h2>
+        <p>México vs Datos Maestros RD</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box kpi-total">
+          <div class="kpi-label">Total Productos</div>
+          <div class="kpi-value">112</div>
+        </div>
+        <div class="kpi-box kpi-con">
+          <div class="kpi-label">Con ID</div>
+          <div class="kpi-value">73</div>
+        </div>
+        <div class="kpi-box kpi-sin">
+          <div class="kpi-label">Sin ID</div>
+          <div class="kpi-value">39</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="section-title">Detalle por Categoría</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Total</th>
+              <th>Con ID</th>
+              <th>Sin ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Carnes y Mariscos</td>
+              <td>15</td>
+              <td class="td-con">10</td>
+              <td class="td-sin">5</td>
+            </tr>
+            <tr>
+              <td>Lácteos y Embutidos</td>
+              <td>10</td>
+              <td class="td-con">8</td>
+              <td class="td-sin">2</td>
+            </tr>
+            <tr>
+              <td>Abarrotes y Especias</td>
+              <td>72</td>
+              <td class="td-con">46</td>
+              <td class="td-sin">26</td>
+            </tr>
+            <tr>
+              <td>Frutas y Verduras</td>
+              <td>15</td>
+              <td class="td-con">9</td>
+              <td class="td-sin">6</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL</td>
+              <td>112</td>
+              <td>73</td>
+              <td>39</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════ HABIBI ══════════════ -->
+    <div class="card habibi">
+      <div class="card-header">
+        <h2>HABIBI</h2>
+        <p>Menú del Restaurante &nbsp;|&nbsp; México vs Datos Maestros RD</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box kpi-total">
+          <div class="kpi-label">Total Productos</div>
+          <div class="kpi-value">202</div>
+        </div>
+        <div class="kpi-box kpi-con">
+          <div class="kpi-label">Con ID</div>
+          <div class="kpi-value">146</div>
+        </div>
+        <div class="kpi-box kpi-sin">
+          <div class="kpi-label">Sin ID</div>
+          <div class="kpi-value">56</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="section-title">Detalle por Categoría</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Total</th>
+              <th>Con ID</th>
+              <th>Sin ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frutas y Verduras</td>
+              <td>67</td>
+              <td class="td-con">66</td>
+              <td class="td-sin">1</td>
+            </tr>
+            <tr>
+              <td>Abarrotes</td>
+              <td>82</td>
+              <td class="td-con">57</td>
+              <td class="td-sin">25</td>
+            </tr>
+            <tr>
+              <td>Lácteos y Embutidos</td>
+              <td>23</td>
+              <td class="td-con">8</td>
+              <td class="td-sin">15</td>
+            </tr>
+            <tr>
+              <td>Carnes y Mariscos</td>
+              <td>11</td>
+              <td class="td-con">9</td>
+              <td class="td-sin">2</td>
+            </tr>
+            <tr>
+              <td>Productos Procesados</td>
+              <td>12</td>
+              <td class="td-con">6</td>
+              <td class="td-sin">6</td>
+            </tr>
+            <tr>
+              <td>Procesados Helados</td>
+              <td>7</td>
+              <td class="td-con">0</td>
+              <td class="td-sin">7</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL</td>
+              <td>202</td>
+              <td>146</td>
+              <td>56</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════ PASTELERÍA ══════════════ -->
+    <div class="card pasteleria">
+      <div class="card-header">
+        <h2>PASTELERÍA</h2>
+        <p>Listado de Materiales &nbsp;|&nbsp; México vs Datos Maestros RD</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box kpi-total">
+          <div class="kpi-label">Total Productos</div>
+          <div class="kpi-value">106</div>
+        </div>
+        <div class="kpi-box kpi-con">
+          <div class="kpi-label">Disponible RD</div>
+          <div class="kpi-value">100</div>
+        </div>
+        <div class="kpi-box kpi-sin">
+          <div class="kpi-label">No Disponible</div>
+          <div class="kpi-value">6</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="section-title">Detalle por Categoría</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Total</th>
+              <th>Con ID</th>
+              <th>Sin ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Abarrotes</td>
+              <td>78</td>
+              <td class="td-con">75</td>
+              <td class="td-sin">3</td>
+            </tr>
+            <tr>
+              <td>Lácteos y Embutidos</td>
+              <td>16</td>
+              <td class="td-con">13</td>
+              <td class="td-sin">3</td>
+            </tr>
+            <tr>
+              <td>Productos Procesados</td>
+              <td>6</td>
+              <td class="td-con">6</td>
+              <td class="td-sin">0</td>
+            </tr>
+            <tr>
+              <td>Frutas y Verduras</td>
+              <td>6</td>
+              <td class="td-con">6</td>
+              <td class="td-sin">0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL</td>
+              <td>106</td>
+              <td>100</td>
+              <td>6</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /cards-wrapper -->
+
+  <div class="page-footer">
+    Moon Palace The Grand Punta Cana &nbsp;•&nbsp; Departamento de Compras &nbsp;•&nbsp; 2026
+  </div>
+
+</body>
+</html>

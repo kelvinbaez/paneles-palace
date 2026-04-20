@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Seguimiento OC - Feb/Mar 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #2c2c2c; background: #fff; }
+
+  .page { max-width: 850px; margin: 0 auto; padding: 40px 50px; }
+
+  /* HEADER */
+  .header { border-bottom: 3px solid #1a3a5c; padding-bottom: 16px; margin-bottom: 24px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo-area h1 { font-size: 18pt; color: #1a3a5c; font-weight: 700; letter-spacing: 1px; }
+  .logo-area h2 { font-size: 11pt; color: #4a7ab5; font-weight: 400; margin-top: 2px; }
+  .meta-info { text-align: right; font-size: 9pt; color: #666; line-height: 1.7; }
+  .meta-info strong { color: #2c2c2c; }
+
+  /* RESUMEN EJECUTIVO */
+  .section { margin-bottom: 28px; }
+  .section-title {
+    font-size: 11pt; font-weight: 700; color: #fff;
+    background: #1a3a5c; padding: 6px 14px;
+    border-radius: 3px; margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* KPI CARDS */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 6px; }
+  .kpi-card {
+    background: #f0f5fb; border: 1px solid #c8daf0;
+    border-radius: 6px; padding: 12px 14px; text-align: center;
+  }
+  .kpi-card .kpi-value { font-size: 20pt; font-weight: 700; color: #1a3a5c; }
+  .kpi-card .kpi-label { font-size: 8pt; color: #666; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-card.highlight { background: #1a3a5c; border-color: #1a3a5c; }
+  .kpi-card.highlight .kpi-value { color: #fff; }
+  .kpi-card.highlight .kpi-label { color: #a8c4e0; }
+
+  /* BULLETS */
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    padding: 7px 12px 7px 28px;
+    border-left: 3px solid #4a7ab5;
+    margin-bottom: 8px;
+    background: #f8fafd;
+    border-radius: 0 4px 4px 0;
+    position: relative;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .bullet-list li::before { content: "•"; position: absolute; left: 10px; color: #4a7ab5; font-weight: bold; }
+
+  /* ALERTAS */
+  .alert { padding: 10px 14px; border-radius: 4px; margin-bottom: 8px; font-size: 10pt; line-height: 1.5; }
+  .alert-warning { background: #fff8e1; border-left: 4px solid #f59e0b; }
+  .alert-danger  { background: #fef2f2; border-left: 4px solid #ef4444; }
+  .alert-info    { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .alert strong  { display: block; margin-bottom: 2px; }
+
+  /* TABLAS */
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  thead tr { background: #1a3a5c; color: #fff; }
+  thead th { padding: 8px 10px; text-align: left; font-weight: 600; }
+  thead th.right { text-align: right; }
+  tbody tr:nth-child(even) { background: #f4f8fd; }
+  tbody tr:hover { background: #e8f0fb; }
+  tbody td { padding: 7px 10px; border-bottom: 1px solid #dde8f5; }
+  tbody td.right { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 8.5pt; font-weight: 600; }
+  .badge-green  { background: #d1fae5; color: #065f46; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-red    { background: #fee2e2; color: #991b1b; }
+  .badge-gray   { background: #f3f4f6; color: #4b5563; }
+
+  /* RECOMENDACIONES */
+  .rec-list { list-style: none; counter-reset: rec-counter; }
+  .rec-list li {
+    counter-increment: rec-counter;
+    padding: 10px 14px 10px 44px;
+    margin-bottom: 10px;
+    background: #f8fafd;
+    border: 1px solid #dde8f5;
+    border-radius: 5px;
+    position: relative;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .rec-list li::before {
+    content: counter(rec-counter);
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    background: #1a3a5c; color: #fff;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9pt; font-weight: 700;
+  }
+  .rec-list li strong { color: #1a3a5c; }
+
+  /* PRÓXIMOS PASOS */
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step-card { border: 1px solid #c8daf0; border-radius: 6px; padding: 12px; }
+  .step-card .step-num { font-size: 8pt; font-weight: 700; color: #4a7ab5; text-transform: uppercase; letter-spacing: 1px; }
+  .step-card .step-title { font-size: 10pt; font-weight: 700; color: #1a3a5c; margin: 4px 0; }
+  .step-card .step-desc { font-size: 9pt; color: #555; line-height: 1.4; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 36px; padding-top: 12px;
+    border-top: 1px solid #c8daf0;
+    display: flex; justify-content: space-between;
+    font-size: 8.5pt; color: #999;
+  }
+
+  /* PRINT */
+  @media print {
+    body { font-size: 10pt; }
+    .page { padding: 20px 30px; }
+    .kpi-card, .alert, .step-card { break-inside: avoid; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        <h1>MOON PALACE THE GRAND</h1>
+        <h2>Departamento de Planificación &amp; Compras</h2>
+      </div>
+      <div class="meta-info">
+        <strong>REPORTE EJECUTIVO</strong><br>
+        Seguimiento de Órdenes de Compra<br>
+        Período: Febrero – Marzo 2026<br>
+        Fecha: 25/03/2026<br>
+        Preparado por: IngenieroBáez
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="section">
+    <div class="section-title">INDICADORES CLAVE DEL PERÍODO</div>
+    <div class="kpi-grid">
+      <div class="kpi-card highlight">
+        <div class="kpi-value">23,610</div>
+        <div class="kpi-label">Total Unidades Procesadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">44</div>
+        <div class="kpi-label">Días Registrados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">7,842</div>
+        <div class="kpi-label">Pico Máximo (19/Feb)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">537</div>
+        <div class="kpi-label">Líneas OC (Sem 8+9)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div class="section">
+    <div class="section-title">RESUMEN EJECUTIVO</div>
+    <ul class="bullet-list">
+      <li>La <strong>Semana 8 (Feb 17–21)</strong> fue la de mayor volumen con <strong>10,399 unidades</strong>, representando el 44% del total procesado en el período.</li>
+      <li>El <strong>19 de febrero</strong> registró el pico máximo del período con <strong>7,842 unidades</strong> en 119 líneas de OC — día más cargado operativamente.</li>
+      <li>Los <strong>KG dominan</strong> el mix de unidades, representando aproximadamente el <strong>49%</strong> del total en días de alto volumen.</li>
+      <li><strong>Marzo muestra actividad en líneas OC</strong> (Sem 10–12 acumulan +977 líneas) pero <strong>sin cantidades registradas</strong>, lo que limita el análisis del mes.</li>
+      <li>Se identificaron <strong>2 registros duplicados</strong> (Feb 27–28) con valores idénticos que requieren validación.</li>
+    </ul>
+  </div>
+
+  <!-- DETALLE POR SEMANA -->
+  <div class="section">
+    <div class="section-title">DETALLE POR SEMANA</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Semana</th>
+          <th>Período</th>
+          <th class="right">Líneas OC</th>
+          <th class="right">KG</th>
+          <th class="right">PZA</th>
+          <th class="right">Otras</th>
+          <th class="right">Total Unid.</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sem 7</td>
+          <td>09–14 Feb</td>
+          <td class="right">63</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">1</td>
+          <td class="right">1</td>
+          <td><span class="badge badge-yellow">Sin datos</span></td>
+        </tr>
+        <tr>
+          <td><strong>Sem 8</strong></td>
+          <td>16–21 Feb</td>
+          <td class="right"><strong>303</strong></td>
+          <td class="right"><strong>5,201</strong></td>
+          <td class="right"><strong>3,517</strong></td>
+          <td class="right"><strong>1,681</strong></td>
+          <td class="right"><strong>10,399</strong></td>
+          <td><span class="badge badge-green">Completo</span></td>
+        </tr>
+        <tr>
+          <td>Sem 9 (Feb)</td>
+          <td>23–28 Feb</td>
+          <td class="right">307</td>
+          <td class="right">5,499</td>
+          <td class="right">1,716</td>
+          <td class="right">1,355</td>
+          <td class="right">8,570</td>
+          <td><span class="badge badge-yellow">Ver nota*</span></td>
+        </tr>
+        <tr>
+          <td>Sem 9 (Mar)</td>
+          <td>02–07 Mar</td>
+          <td class="right">347</td>
+          <td class="right">3,076</td>
+          <td class="right">1,178</td>
+          <td class="right">386</td>
+          <td class="right">4,640</td>
+          <td><span class="badge badge-yellow">Parcial</span></td>
+        </tr>
+        <tr>
+          <td>Sem 10</td>
+          <td>09–14 Mar</td>
+          <td class="right">177</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td><span class="badge badge-red">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td>Sem 11</td>
+          <td>16–21 Mar</td>
+          <td class="right">747</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td><span class="badge badge-red">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td>Sem 12</td>
+          <td>23–28 Mar</td>
+          <td class="right">200</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td class="right">—</td>
+          <td><span class="badge badge-gray">En curso</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.5pt; color:#888; margin-top:8px;">* Sem 9 Feb incluye Feb 27–28 con valores posiblemente duplicados. Pendiente validación.</p>
+  </div>
+
+  <!-- ALERTAS -->
+  <div class="section">
+    <div class="section-title">ALERTAS Y OBSERVACIONES</div>
+    <div class="alert alert-danger">
+      <strong>🔴 Datos posiblemente duplicados — Feb 27 y Feb 28</strong>
+      Ambos días registran exactamente los mismos valores: 560 KG / 96 PZA / 154 Otras / 810 Total. Validar si son registros reales o una copia accidental del día anterior.
+    </div>
+    <div class="alert alert-warning">
+      <strong>🟡 Cantidades pendientes en Marzo (Sem 10, 11, 12)</strong>
+      Se registran líneas de OC (1,124 líneas acumuladas) pero sin cantidades (KG/PZA/Otras). El análisis de volumen de Marzo está incompleto hasta completar estos datos.
+    </div>
+    <div class="alert alert-info">
+      <strong>🔵 Feb 20 registrado con 0 líneas</strong>
+      Verificar si corresponde a un día no operativo, feriado o error de registro.
+    </div>
+  </div>
+
+  <!-- RECOMENDACIONES -->
+  <div class="section">
+    <div class="section-title">RECOMENDACIONES</div>
+    <ol class="rec-list">
+      <li><strong>Validar duplicado Feb 27–28:</strong> Revisar en el sistema fuente si ambos días tienen registros independientes o si Feb 28 es una copia. Corregir antes del cierre mensual.</li>
+      <li><strong>Completar cantidades de Marzo:</strong> Las semanas 10 a 12 muestran actividad en líneas pero sin unidades. Actualizar KG, PZA y Otras para habilitar el análisis completo del mes.</li>
+      <li><strong>Documentar días sin actividad:</strong> Registrar el motivo de Feb 20 (0 líneas) y días en blanco para mantener la trazabilidad del reporte.</li>
+    </ol>
+  </div>
+
+  <!-- PRÓXIMOS PASOS -->
+  <div class="section">
+    <div class="section-title">PRÓXIMOS PASOS</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">Paso 1 — Inmediato</div>
+        <div class="step-title">Validar Feb 27–28</div>
+        <div class="step-desc">Confirmar en el sistema si los valores son correctos o corregir el duplicado antes del cierre.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Paso 2 — Esta semana</div>
+        <div class="step-title">Completar Marzo</div>
+        <div class="step-desc">Ingresar cantidades (KG/PZA/Otras) en las semanas 10, 11 y 12 para cerrar el mes.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Paso 3 — Cierre mes</div>
+        <div class="step-title">Reporte Final Marzo</div>
+        <div class="step-desc">Generar reporte consolidado con comparativo Feb vs Mar una vez datos completos.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Moon Palace The Grand Punta Cana — Departamento de Planificación</span>
+    <span>Reporte generado: 25/03/2026 | Confidencial — Uso interno</span>
+  </div>
+
+</div>
+</body>
+</html>
